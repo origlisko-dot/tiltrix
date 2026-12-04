@@ -2,6 +2,12 @@
 
 **Tilt the board. Sink every puck.** A bite-sized daily sliding puzzle that lives inside a Reddit post.
 
+![Tiltrix feed card](assets/screenshots/splash-feed.png)
+
+![Tiltrix gameplay](assets/screenshots/game-start.png) ![Tiltrix result](assets/screenshots/game-done.png)
+
+Demo video (local build, single-player data, spoiler-free future board): [`assets/demo-video.mp4`](assets/demo-video.mp4)
+
 ## What it is
 
 Every day at 00:00 UTC there is one new Tiltrix board, and everyone on Reddit gets the same one. The board is a 6×6 tray with stone blocks, two or three colored pucks, and a hole for each color.
@@ -19,7 +25,7 @@ A round takes 1–3 minutes. Most of the fun is in using pucks as stoppers for e
 - **Stars:** 3★ at par, 2★ within par+3, 1★ otherwise.
 - **Leaderboard:** each day's board is ranked by fewest tilts, then fastest time. Only your first solve counts. The timer starts on your first tilt.
 - **Streaks:** solve today's puzzle on consecutive days to grow your 🔥 streak.
-- **Share:** with one tap you can post your result (stars, tilts vs par, time, streak) as a comment on the day's post. It never posts without that tap, and it never reveals the solution.
+- **Share:** with one tap you can post your result (stars, tilts vs par, time, streak) as a reply to the stickied "share your result" comment on the day's post. It asks for Reddit's permission to comment as you; if that isn't granted it falls back to a comment from the app account naming you, and if even that fails it copies the text to your clipboard. It never posts without that tap, and it never reveals the solution.
 - **Practice:** after solving you can replay the board as often as you like. Practice runs don't affect scores.
 - Undo and Reset are always available.
 
