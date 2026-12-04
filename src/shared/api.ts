@@ -49,6 +49,14 @@ export type LeaderboardResponse = {
   total: number;
 };
 
-export type ShareResponse = { type: 'share'; ok: boolean; message: string };
+export type ShareResponse = {
+  type: 'share';
+  ok: boolean;
+  /** 'user' = posted from the player's account, 'app' = posted by the Tiltrix app account */
+  as: 'user' | 'app' | null;
+  message: string;
+  /** The result text, so the client can offer copy-to-clipboard if posting failed. */
+  text: string;
+};
 
 export type ErrorResponse = { status: 'error'; message: string };

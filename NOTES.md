@@ -5,13 +5,14 @@ Daily sliding/tilt puzzle. Tilting the board slides every puck at once until it'
 
 Target: Reddit "Game of the Day" Hackathon (Devpost). Deadline **Tue 8 Dec 2026 18:00 PST = Wed 9 Dec 2026 04:00 Asia/Jerusalem**.
 
-## Status (4 Dec 2026)
-- [x] Engine (`src/shared/puzzle.ts`): seeded generator, tilt, BFS par, replay. Unit tests pass (`npm run test:unit`).
-- [x] Server: /api/state, /api/start, /api/complete (replay-verified), /api/leaderboard, /api/share; daily post via install trigger + cron 00:02 UTC + mod menu.
-- [x] Client: splash (inline, custom first screen with today's board preview) + expanded game (swipe/keys/pad, undo/reset, animations, intro, result card, leaderboard, practice).
-- [x] Typecheck, lint, build all pass. Checked visually with a local mock (`/workspace/tiltrix-preview`, screenshots in `shots/`).
-- [ ] **BLOCKED: app not registered yet.** New Devvit apps can only be created through the web wizard at developers.reddit.com/new (the CLI `init` needs a code from the wizard; `playtest`/`upload` refuse unknown slugs). Ori must create the app named `tiltrix` while logged in as u/Junior-Chocolate3997 and paste the resulting `npm create devvit@latest <CODE>` code (or just the code) back. With the code: run `npx devvit init <CODE>` *inside* /workspace/tiltrix (it keeps the code and only links the name), then `npm run dev`.
-- [ ] Playtest on Reddit (real Redis/auth, mobile + desktop), fix anything found.
+## Status (4 Dec 2026, 22:13 Asia/Jerusalem)
+- Registered app slug is **`tiltrixi`** (display name remains Tiltrix). Linked with `npx devvit init --force <CODE>` inside `/workspace/tiltrix`; game code was kept.
+- [x] Engine, server, client, typecheck/lint/build, local mock screenshots (unchanged).
+- [x] Playtest running: `npm run dev` logged to `/workspace/tiltrix-logs/dev.log`.
+- [x] Installed on r/tiltrixi_dev as **v0.0.1.6**.
+- [x] Playtest URL: https://www.reddit.com/r/tiltrixi_dev/?playtest=tiltrixi
+- [x] Daily post created on first install and confirmed on later upgrades (idempotent): https://www.reddit.com/r/tiltrixi_dev/comments/1ycxrc4/?playtest=tiltrixi  (post id `t3_1ycxrc4`, day 2026-12-04). Cron `daily-post` is scheduled.
+- [ ] Human playtest still needed (this box cannot open a signed-in Reddit session): play on mobile + desktop, share-as-comment, leaderboard, swipe.
 - [ ] Not published for App Review (the hackathon asks not to publish).
 
 ## Remaining TODOs
@@ -22,7 +23,7 @@ Target: Reddit "Game of the Day" Hackathon (Devpost). Deadline **Tue 8 Dec 2026 
 
 ## Hackathon submission checklist (Devpost form)
 - [ ] Ori: Devpost account + "Join Hackathon" on https://redditgameofday2026.devpost.com/
-- [ ] App listing link: https://developers.reddit.com/apps/tiltrix (exists after the first upload/playtest)
+- [ ] App listing link: https://developers.reddit.com/apps/tiltrixi (exists after the first upload/playtest)
 - [ ] Demo: a **public** test subreddit with fewer than 200 members + a link to a post running the game (or install https://developers.reddit.com/apps/devvit-dev-bot so admins can join)
 - [ ] Text description (draft in SUBMISSION.md)
 - [ ] README.md in repo root (done)

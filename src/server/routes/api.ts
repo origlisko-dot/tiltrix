@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { context, reddit } from '@devvit/web/server';
+import { ensureStickyComment } from '../core/post';
 import type {
   CompleteRequest,
   CompleteResponse,
@@ -116,15 +117,13 @@ api.post('/share', async (c) => {
   const postId = context.postId;
   if (!userId || !postId) return c.json(fail('Log in to share'), 401);
   const day = resolveDay(context.postData);
-  const [puzzle, stored, stats] = await Promise.all([
+  const [puzzle, stored, stats, username] = await Promise.all([
     getPuzzle(day),
     getStoredResult(day, userId),
     getUserStats(userId),
+    reddit.getCurrentUsername(),
   ]);
   if (!stored) return c.json(fail('Solve the puzzle first'), 400);
-  if (stored.shared) {
-    return c.json<ShareResponse>({ type: 'share', ok: false, message: 'Already shared today' });
-  }
   const starsTxt = '★'.repeat(stored.stars) + '☆'.repeat(3 - stored.stars);
   const delta = stored.tilts - puzzle.par;
   const vsPar = delta === 0 ? 'on par' : delta < 0 ? `${-delta} under par!?` : `+${delta} over par`;
@@ -134,12 +133,41 @@ api.post('/share', async (c) => {
     `${stored.tilts} tilts (${vsPar}) · ${fmtTime(stored.seconds)}`,
   ];
   if (stats.streak > 1) lines.push('', `Streak: ${stats.streak} days`);
+  const text = lines.join('\n');
+  if (stored.shared) {
+    return c.json<ShareResponse>({ type: 'share', ok: false, as: null, message: 'Already shared for this puzzle', text });
+  }
+  const parent = (await ensureStickyComment(postId)) ?? postId;
+  const target = parent as `t1_${string}` | `t3_${string}`;
+
+  // 1) Preferred: post from the player's own account (needs their consent).
   try {
-    await reddit.submitComment({ id: postId, text: lines.join('\n'), runAs: 'USER' });
+    await reddit.submitComment({ id: target, text, runAs: 'USER' });
     await markShared(day, userId);
-    return c.json<ShareResponse>({ type: 'share', ok: true, message: 'Result posted as a comment' });
+    return c.json<ShareResponse>({ type: 'share', ok: true, as: 'user', message: 'Result posted as your comment', text });
   } catch (err) {
-    console.error('share error', err);
-    return c.json<ShareResponse>({ type: 'share', ok: false, message: 'Could not post the comment' });
+    console.warn(`share as USER failed, falling back to APP: ${err instanceof Error ? err.message : err}`);
+  }
+  // 2) Fallback: post from the app account, naming the player (no @-mention ping).
+  try {
+    const who = username ?? 'a player';
+    await reddit.submitComment({ id: target, text: `${text}\n\n_via Tiltrix, for ${who}_`, runAs: 'APP' });
+    await markShared(day, userId);
+    return c.json<ShareResponse>({
+      type: 'share',
+      ok: true,
+      as: 'app',
+      message: 'Posted by Tiltrix on your behalf (Reddit permission was not granted)',
+      text,
+    });
+  } catch (err) {
+    console.error('share as APP failed', err);
+    return c.json<ShareResponse>({
+      type: 'share',
+      ok: false,
+      as: null,
+      message: 'Could not post the comment. Result copied instead.',
+      text,
+    });
   }
 });

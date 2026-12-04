@@ -241,16 +241,23 @@ export const App = () => {
     }
     setSharing(true);
     try {
-      const ok = await canRunAsUser(e.nativeEvent).catch(() => true);
-      if (!ok) {
-        showToast('Allow Tiltrix to comment for you to share');
-        return;
-      }
+      // Ask for permission to comment as the player (shows Reddit's consent prompt when needed).
+      // If it's declined or unavailable, the server falls back to posting via the app account.
+      await canRunAsUser(e.nativeEvent).catch(() => false);
       const res = await postShare();
-      showToast(res.message);
-      if (res.ok && result) setResult({ ...result, shared: true });
+      if (res.ok) {
+        showToast(res.message);
+        if (result) setResult({ ...result, shared: true });
+      } else {
+        try {
+          await navigator.clipboard.writeText(res.text);
+        } catch {
+          /* clipboard unavailable */
+        }
+        showToast(res.message);
+      }
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not share');
+      showToast(err instanceof Error ? err.message : 'Could not share. Try again in a moment.');
     } finally {
       setSharing(false);
     }

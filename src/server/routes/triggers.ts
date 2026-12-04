@@ -8,7 +8,9 @@ export const triggers = new Hono();
 triggers.post('/on-app-install', async (c) => {
   try {
     const input = await c.req.json<OnAppInstallRequest>();
+    console.log(`app install/upgrade trigger: ${input.type}`);
     const post = await createDailyPost();
+    console.log(`trigger ${input.type}: post ${post.id} created=${post.created}`);
     return c.json<TriggerResponse>(
       {
         status: 'success',

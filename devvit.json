@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "tiltrix",
+  "name": "tiltrixi",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -39,7 +39,8 @@
     ]
   },
   "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install"
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-install"
   },
   "scheduler": {
     "tasks": {
@@ -52,5 +53,11 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "tiltrixi_dev"
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
   }
 }

@@ -18,9 +18,9 @@ You don't move pucks one at a time. You tilt the whole board. Every puck slides 
 Built with Devvit Web 0.15, React, Hono and Redis (sorted-set leaderboards, streaks, daily stats). One shared TypeScript engine powers both client animation and server verification.
 
 ## Links (fill in)
-- App listing: https://developers.reddit.com/apps/tiltrix
-- Demo subreddit: https://www.reddit.com/r/<public test sub under 200 members>
-- Demo post: https://www.reddit.com/r/<sub>/comments/<id>
+- App listing: https://developers.reddit.com/apps/tiltrixi
+- Demo subreddit: https://www.reddit.com/r/tiltrixi_dev/?playtest=tiltrixi
+- Demo post: https://www.reddit.com/r/tiltrixi_dev/comments/1ycxrc4/?playtest=tiltrixi
 - Video (optional, under 1 min, public YouTube/Vimeo): <url>
 - Repo (optional): https://github.com/origlisko-dot/tiltrix
 
